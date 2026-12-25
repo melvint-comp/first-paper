@@ -17,17 +17,16 @@ function notesView(a,offices){const n=notesFor(a,offices);return n.length&&el('s
 export function changesView(a,items,{act}={}){return el('section',{className:'whatif'},el('h3',{},'What if a rule changed?'),el('p',{},searchText(a)),a.changes.size&&el('p',{},'A route would open if:'),a.changes.size&&el('ul',{},a.changes.sets.map(set=>el('li',{},cap(changeText(set,items)).replace(/([^.])$/,'$1.')))),act)}
 /** The full answer. */
 export function answerView(a,{items,offices,extra}){
-  const h=el('h2',{tabIndex:-1,id:'answer-title'},title(a,items)),box=(...c)=>el('div',{className:'answer '+a.status,'data-status':a.status},h,el('p',{className:'big'},lead(a,items)),...c);
+  const h=el('h2',{tabIndex:-1,id:'answer-title'},title(a,items)),box=(...c)=>el('div',{className:'answer '+a.status,'data-status':a.status},el('div',{className:'verdict'},h,el('p',{className:'big'},lead(a,items))),...c),cols=(main,side)=>el('div',{className:'cols'},el('div',{className:'plan'},main),el('div',{className:'side'},side));
   if(a.status==='have')return box();
   if(a.status==='unknown')return box(el('ul',{className:'problems'},a.missing.map(id=>el('li',{},`No rules received from the ${extra?.names?.[id]||id} desk.`)),Object.keys(a.refused).map(id=>el('li',{},`The ${extra?.names?.[id]||id} desk sent rules that failed our checks, so they were not used.`))),extra?.retry);
-  if(a.status==='route')return box(drawRoute(a.route,items),el('section',{},el('h3',{},'What to do, in order'),steps(a.route,items,'h4')),notesView(a,offices));
+  if(a.status==='route')return box(drawRoute(a.route,items),cols(el('section',{},el('h3',{},'What to do, in order'),steps(a.route,items,'h4')),notesView(a,offices)));
   const people=a.ways,loop=new Set(a.loop?.items||[]),one=a.onePaper.filter(x=>!loop.has(x));
-  return box(a.loop&&el('div',{className:'split'},drawLoop(a.loop.items,items),el('div',{},el('h3',{},'Why you go round'),ruleList(a.loop.steps,items,loop),a.alsoMissing.length?el('p',{},`You are also missing: ${list(a.alsoMissing.map(low))}.`):null)),
-    (people.length||one.length)&&el('section',{className:'ways'},el('h3',{},'What could open a route'),
+  return box(a.loop&&el('div',{className:'split'},drawLoop(a.loop.items,items,a.loop.steps),el('div',{},el('h3',{},'Why you go round'),ruleList(a.loop.steps,items,loop),a.alsoMissing.length?el('p',{},`You are also missing: ${list(a.alsoMissing.map(low))}.`):null)),
+    cols([(people.length||one.length)&&el('section',{className:'ways'},el('h3',{},'What could open a route'),
       people.length&&[el('p',{},'A route exists if one of these is true for you:'),people.map(w=>el('details',{className:'way','data-item':w.item},el('summary',{},cap(items[w.item].acts||items[w.item].label)),el('p',{className:'small'},items[w.item].hint+'.'),steps(w.route,items,'h4')))],
       one.length&&[el('p',{},'A route also exists with one more paper:'),el('details',{className:'one'},el('summary',{},one.length===1?'See the paper':`See the ${one.length} papers. Any one of them is enough`),el('ul',{},one.map(x=>el('li',{},cap(items[x].label),items[x].hint&&el('span',{className:'small'},` (${low(items[x].hint)})`)))))]),
     a.ask.length&&el('section',{className:'askabout'},el('h3',{},'Not clear from the rules, so ask the office'),a.ask.map(p=>el('div',{className:'conflict'},el('p',{},el('strong',{},p.label+'. '),p.why),el('p',{},'Ask: '+p.officeName+'.'),quotes(p.evidence,'What each source says')))),
-    checklistView(a,items),
-    changesView(a,items,{act:extra?.act}),notesView(a,offices))}
+    changesView(a,items,{act:extra?.act})],[checklistView(a,items),notesView(a,offices)]))}
 /** The circle's rules, worded as rules and not as steps to take. */
 function ruleList(steps,items,loop){return el('ul',{className:'rules'},steps.map(s=>el('li',{},el('p',{},`To give you ${s.gives.map(x=>paper(x,items)).join(', ')}, the ${s.officeName.replace(/^the /i,'')} asks for this: `,s.uses.filter(u=>u.papers.some(x=>loop.has(x))).map(u=>[el('strong',{},low(u.label)),`. That could be ${list(u.papers.map(x=>paper(x,items)))}, which you do not have.`])),s.uses.filter(u=>u.papers.some(x=>loop.has(x))).map(u=>[u.open&&el('p',{className:'small'},u.open),quotes([{quote:u.quote,source:u.source},...u.also])]))))}
