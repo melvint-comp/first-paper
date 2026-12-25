@@ -1,31 +1,30 @@
 <header class="top"><div class="wrap bar"><a class="brand" href="#start">First Paper</a><nav aria-label="Views"><a href="#start" data-view="start">Find a route</a><a href="#caseworker" data-view="caseworker">Caseworker view</a></nav></div>
-<p class="wrap notice"><strong>Unofficial.</strong> First Paper is not a government service and does not give legal advice.</p></header>
+<p class="notice"><strong>Unofficial.</strong> First Paper is not a government service and does not give legal advice.</p></header>
 <main id="main">
 <div id="view-start">
  <section class="hero wrap"><div><h1>What if each office wants the paper the other one gives?</h1>
-  <p class="big">One office may want photo ID before it gives you a birth certificate. Another may want the birth certificate before it gives you an ID card. Tick the papers you have, and First Paper looks for a way through, using the offices' published rules.</p>
+  <p class="big">Tick the papers you have. First Paper reads the offices' published rules together and looks for a way through to an ID card or a birth certificate.</p>
   <p><a class="button" href="#step1" id="begin">Check my papers</a></p></div><div id="hero-loop"></div></section>
  <section class="band"><div class="wrap facts"><div><h2>Who it is for</h2><p>Adults born in {{places}} who live in one of those states and need an ID card or a birth certificate, and anyone helping them.</p></div>
   <div><h2>What you tell it</h2><p>Only which kinds of papers you have. Do not type names, dates, numbers or addresses. Nothing is saved, and closing this tab clears it.</p></div>
   <div><h2>What it cannot do</h2><p>It knows only the rules listed here. An office can accept or refuse any paper, so check with the office before you pay or travel.</p></div></div></section>
  <form id="journey" class="wrap" autocomplete="off">
-  <section id="step1"><h2>1. Where were you born, and where do you live?</h2>
-   <div class="pair"><fieldset><legend>I was born in</legend>{{born}}</fieldset>
-   <fieldset><legend>I live in</legend>{{live}}</fieldset></div>
-   <p class="small">Other states are not covered yet.</p></section>
-  <section id="step2" hidden><h2>2. What do you want to get?</h2><fieldset><legend class="sr">I want to get</legend><div id="wants"></div></fieldset></section>
-  <section id="step3" hidden><h2>3. What do you have now?</h2><p>Tick everything you have. If you have none of these, leave them empty.</p><div id="papers"></div>
-   <p class="actions"><button type="button" class="button" id="check">Find my route</button><button type="button" class="plain" id="reset">Start again</button><span id="count" class="small"></span></p></section>
+  <section id="step1"><div class="head"><h2><span class="num">1</span> Where were you born, and where do you live?</h2><p>Other states are not covered yet.</p></div>
+   <div class="pair"><fieldset><legend>I was born in</legend><div class="picks">{{born}}</div></fieldset>
+   <fieldset><legend>I live in</legend><div class="picks">{{live}}</div></fieldset></div></section>
+  <section id="step2" hidden><div class="head"><h2><span class="num">2</span> What do you want to get?</h2></div><fieldset><legend class="sr">I want to get</legend><div id="wants" class="picks"></div></fieldset></section>
+  <section id="step3" hidden><div class="head"><h2><span class="num">3</span> What do you have now?</h2><p>Tick everything you have. If you have none of these, leave them empty.</p></div><div><div id="papers"></div>
+   <p class="actions"><button type="button" class="button" id="check">Find my route</button><button type="button" class="plain" id="reset">Start again</button><span id="count" class="small"></span></p></div></section>
  </form>
- <section id="result" class="wrap" aria-label="Your answer"></section>
+ <section id="result" aria-label="Your answer"></section>
 </div>
 <div id="view-caseworker" hidden></div>
 <section id="ask" class="wrap"><h2>For developers and other agents</h2>
- <p>This site publishes an agent network, and so does each rule desk it asks. You can talk to this site's agent here. With no key, a fixed script answers, not an AI model.</p>
+ <div class="talk"><div><p>This site publishes an agent network, and so does each rule desk it asks. You can talk to this site's agent here. With no key, a fixed script answers, not an AI model.</p>
  <div id="answers" aria-live="polite"></div>
- <p class="row"><label for="q">Message</label><textarea id="q" rows="2" data-agent-check="input"></textarea><button type="button" id="send" class="button" data-agent-check="send">Send</button></p>
+ <p class="row"><label for="q">Message</label><textarea id="q" rows="2" data-agent-check="input"></textarea><button type="button" id="send" class="button" data-agent-check="send">Send</button></p></div>
  <details id="keys" open><summary>Use your own AI key (optional)</summary><p class="small">The key stays in this page's memory and goes only to the address you type. That company receives your message and the headline of your answer, but not the list of papers you ticked. It may charge you. Nothing is sent to it until you add a key and then press Send or Find my route.</p>
- <p class="row"><label for="provider">Provider</label><select id="provider"><option value="">Choose one</option><option value="openai">OpenAI</option><option value="other">Another address</option></select><label for="key">Key</label><input id="key" type="password" autocomplete="off" data-agent-check="key"><label for="router">Address (OpenAI-compatible)</label><input id="router" autocomplete="off"><label for="model">Model</label><input id="model" autocomplete="off"></p></details></section>
+ <p class="row"><label for="provider">Provider</label><select id="provider"><option value="">Choose one</option><option value="openai">OpenAI</option><option value="other">Another address</option></select><label for="key">Key</label><input id="key" type="password" autocomplete="off" data-agent-check="key"><label for="router">Address (OpenAI-compatible)</label><input id="router" autocomplete="off"><label for="model">Model</label><input id="model" autocomplete="off"></p></details></div></section>
 </main>
-<footer class="wrap"><p>The rule desks are run by this project, not by the offices. They repeat published rules, each with its source and the date we checked it.</p><ul id="desks"></ul></footer>
+<footer><div class="wrap"><p>The rule desks are run by this project, not by the offices. They repeat published rules, each with its source and the date we checked it.</p><ul id="desks"></ul></div></footer>
 <p id="status" class="sr" role="status"></p>

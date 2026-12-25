@@ -51,7 +51,7 @@ node tests/journey.mjs "$R"          # the whole site
 node tests/public-layout.mjs "$R"    # the published layout, forced reload, no service worker
 node tests/slow-network.mjs "$R"     # a slow connection, and changes made while desks answer
 node tests/one-address.mjs "$R"      # sites side by side on one address
-node tests/access.mjs "$R"           # keyboard, screen sizes, contrast, names
+node tests/access.mjs "$R"           # keyboard, screen sizes, contrast, names, motion
 node tests/new-state.mjs "$R"        # a new state added with data only
 node tests/faults.mjs "$R"           # plants faults, and expects the tests to notice
 ```
@@ -82,4 +82,4 @@ Found a wrong rule? Please open an issue with a link to the official source. Do 
 
 ## Licence
 
-[Apache-2.0](LICENSE). The files in `runtime/` come from the official repository under the same licence.
+[Apache-2.0](LICENSE). The files in `runtime/` come from the official repository under the same licence. The fonts in `app/fonts/`, Besley and Public Sans, are under the SIL Open Font License, included beside them.
