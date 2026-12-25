@@ -1,0 +1,12 @@
+{
+ "brand": "US passports rule desk (unofficial)",
+ "networks": [
+  {
+   "name": "us_passport_rules"
+  }
+ ],
+ "actions": {
+  "version": 1,
+  "module": "./bridge-actions.js"
+ }
+}

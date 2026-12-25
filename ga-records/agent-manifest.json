@@ -1,0 +1,41 @@
+{
+ "brand": "Georgia birth records rule desk (unofficial)",
+ "networks": [
+  {
+   "name": "ga_birth_records",
+   "front_man": "ga_birth_records_desk",
+   "hocon": "./ga_birth_records.network.json",
+   "description": "Unofficial desk for the published rules of the Georgia State Office of Vital Records: which papers it asks for, which it accepts instead, and the source of each rule. Run by the First Paper project, not by the office.",
+   "tags": [
+    "unofficial",
+    "documents"
+   ],
+   "sample_queries": [
+    "Which papers do you ask for?"
+   ]
+  }
+ ],
+ "llm_router": {
+  "base_url": "https://melvint-comp.github.io/first-paper/ga-records/model/v1",
+  "mock": true
+ },
+ "allowed_peers": [],
+ "peer_policy": {
+  "mode": "closed",
+  "deny_origins": []
+ },
+ "deployment": {
+  "mode": "static",
+  "self_contained_runtime": true,
+  "browser_mock": false,
+  "direct_byok": true
+ },
+ "actions": {
+  "version": 1,
+  "module": "./site-actions.js",
+  "bridge": "./bridge/action-bridge.html",
+  "agentTools": [
+   "get_rules"
+  ]
+ }
+}

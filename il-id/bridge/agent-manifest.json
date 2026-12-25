@@ -1,0 +1,12 @@
+{
+ "brand": "Illinois ID cards rule desk (unofficial)",
+ "networks": [
+  {
+   "name": "il_id_card_rules"
+  }
+ ],
+ "actions": {
+  "version": 1,
+  "module": "./bridge-actions.js"
+ }
+}

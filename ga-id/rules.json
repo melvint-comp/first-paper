@@ -1,0 +1,380 @@
+{
+ "file": {
+  "format": "first-paper-office/1",
+  "id": "ga-id",
+  "name": "Georgia ID cards",
+  "office": "Georgia Department of Driver Services",
+  "jurisdiction": "Georgia",
+  "network": "ga_id_card",
+  "scope": "US citizens who live in Georgia and want a first ID card.",
+  "sources": {
+   "web": {
+    "title": "How to apply for a Georgia ID card",
+    "url": "https://dds.georgia.gov/georgia-licenses-ids-and-permits/new-license-id-or-permit/how-do-i-id-card",
+    "type": "official page",
+    "dated": null,
+    "checked": "2026-12-26",
+    "saved": "ga_dds_how.html"
+   },
+   "rule": {
+    "title": "Georgia Rule 375-3-1-.02",
+    "url": "https://www.law.cornell.edu/regulations/georgia/Ga-Comp-R-Regs-R-375-3-1-.02",
+    "type": "regulation, unofficial copy",
+    "host": "Cornell Law School",
+    "dated": "Last change listed: in force from 14 April 2024",
+    "checked": "2026-12-26",
+    "saved": "ga_rule_375_3_1_02.html"
+   }
+  },
+  "notes": [
+   {
+    "text": "If you had a Georgia license or ID card before, you may need less. The regulation has a rule for renewing a card that expired less than two years ago. This site covers only a first card.",
+    "source": "rule",
+    "quote": "the Department may accept a Georgia Driver's license, permit or identification card that is valid or has been expired less than two years"
+   },
+   {
+    "text": "If your name has changed, you also need papers that show each change.",
+    "source": "web",
+    "quote": "you must provide document(s) from the following list to show your name change history"
+   },
+   {
+    "text": "If your Social Security number cannot be verified, you will need a paper that shows it.",
+    "source": "web",
+    "quote": "If your Social Security Number failed to verify through the system"
+   }
+  ],
+  "procedures": [
+   {
+    "id": "card",
+    "label": "Apply for a Georgia ID card",
+    "gives": [
+     "ga_id_card"
+    ],
+    "requires": [
+     {
+      "id": "identity",
+      "label": "One proof of identity and US citizenship",
+      "source": "web",
+      "quote": "Bring 1 of the following documents:",
+      "anyOf": [
+       "ga_birth_certificate",
+       "il_birth_certificate",
+       "us_passport",
+       "report_of_birth_abroad",
+       "naturalization_certificate",
+       "citizenship_certificate"
+      ],
+      "omits": "birth certificates from other US states, which are accepted too"
+     },
+     {
+      "id": "ssn",
+      "label": "Your full Social Security number",
+      "source": "web",
+      "quote": "Your full Social Security Number must be provided",
+      "anyOf": [
+       "ssn_known"
+      ]
+     },
+     {
+      "id": "address",
+      "label": "Two papers that show your Georgia address, or one shelter letter",
+      "source": "web",
+      "quote": "The two (2) documents must be from separate sources or separate accounts",
+      "also": [
+       {
+        "source": "web",
+        "quote": "Accepted as stand-alone proof of residency"
+       }
+      ],
+      "anyOf": [
+       "shelter_letter",
+       {
+        "count": 2,
+        "of": [
+         "bank_statement",
+         "utility_bill",
+         "pay_stub",
+         "lease",
+         "medical_bill",
+         "government_letter",
+         "voter_card",
+         "vehicle_insurance",
+         "vehicle_registration",
+         "w2_form",
+         "second_address_paper"
+        ],
+        "words": "any two of these, from different companies or accounts"
+       }
+      ],
+      "omits": "property papers, tax returns, school records, benefit papers, vehicle titles, rent receipts and two state forms"
+     }
+    ]
+   },
+   {
+    "id": "uncertified",
+    "label": "Ask with a hospital or uncertified Georgia birth certificate",
+    "gives": [
+     "ga_id_card"
+    ],
+    "certainty": "unclear",
+    "why": "The regulation accepts one as proof of who you are, if the state can match it to its own birth records. But the regulation's list of citizenship papers, and the office's web page, both ask for a certified copy.",
+    "evidence": [
+     {
+      "source": "rule",
+      "quote": "An uncertified copy of a state-issued birth certificate or a hospital or other commemorative birth certificate for a birth in the State of Georgia if such can be verified electronically with the records of the Georgia Department of Public Health."
+     },
+     {
+      "source": "rule",
+      "quote": "The following documents shall suffice as proof of citizenship:"
+     },
+     {
+      "source": "web",
+      "quote": "Bring 1 of the following documents:"
+     }
+    ],
+    "requires": [
+     {
+      "id": "identity",
+      "label": "A hospital or uncertified copy of your Georgia birth certificate",
+      "source": "rule",
+      "quote": "An uncertified copy of a state-issued birth certificate",
+      "anyOf": [
+       "uncertified_ga_birth"
+      ]
+     },
+     {
+      "id": "ssn",
+      "label": "Your full Social Security number",
+      "source": "web",
+      "quote": "Your full Social Security Number must be provided",
+      "anyOf": [
+       "ssn_known"
+      ]
+     },
+     {
+      "id": "address",
+      "label": "Two papers that show your Georgia address, or one shelter letter",
+      "source": "web",
+      "quote": "The two (2) documents must be from separate sources or separate accounts",
+      "also": [
+       {
+        "source": "web",
+        "quote": "Accepted as stand-alone proof of residency"
+       }
+      ],
+      "anyOf": [
+       "shelter_letter",
+       {
+        "count": 2,
+        "of": [
+         "bank_statement",
+         "utility_bill",
+         "pay_stub",
+         "lease",
+         "medical_bill",
+         "government_letter",
+         "voter_card",
+         "vehicle_insurance",
+         "vehicle_registration",
+         "w2_form",
+         "second_address_paper"
+        ],
+        "words": "any two of these, from different companies or accounts"
+       }
+      ],
+      "omits": "property papers, tax returns, school records, benefit papers, vehicle titles, rent receipts and two state forms"
+     }
+    ]
+   },
+   {
+    "id": "other_papers",
+    "label": "Ask the office to consider other papers",
+    "gives": [
+     "ga_id_card"
+    ],
+    "certainty": "unclear",
+    "why": "The regulation says that a person who cannot get the listed papers may propose others, explain why, and show that they are equivalent. It does not say which papers would be accepted, and the office's web page does not mention this.",
+    "evidence": [
+     {
+      "source": "rule",
+      "quote": "In the event a customer is unable to satisfy the documentary requirements set forth herein, he or she may propose the use of alternative documents."
+     },
+     {
+      "source": "rule",
+      "quote": "a showing that the alternative documents are equivalent to the documents required in the regulation"
+     }
+    ],
+    "requires": [
+     {
+      "id": "ssn",
+      "label": "Your full Social Security number",
+      "source": "web",
+      "quote": "Your full Social Security Number must be provided",
+      "anyOf": [
+       "ssn_known"
+      ]
+     },
+     {
+      "id": "address",
+      "label": "Two papers that show your Georgia address, or one shelter letter",
+      "source": "web",
+      "quote": "The two (2) documents must be from separate sources or separate accounts",
+      "also": [
+       {
+        "source": "web",
+        "quote": "Accepted as stand-alone proof of residency"
+       }
+      ],
+      "anyOf": [
+       "shelter_letter",
+       {
+        "count": 2,
+        "of": [
+         "bank_statement",
+         "utility_bill",
+         "pay_stub",
+         "lease",
+         "medical_bill",
+         "government_letter",
+         "voter_card",
+         "vehicle_insurance",
+         "vehicle_registration",
+         "w2_form",
+         "second_address_paper"
+        ],
+        "words": "any two of these, from different companies or accounts"
+       }
+      ],
+      "omits": "property papers, tax returns, school records, benefit papers, vehicle titles, rent receipts and two state forms"
+     }
+    ]
+   }
+  ]
+ },
+ "items": {
+  "ga_id_card": {
+   "label": "Georgia ID card",
+   "kind": "paper",
+   "group": "photo",
+   "hint": "Not expired",
+   "shape": "card"
+  },
+  "ga_birth_certificate": {
+   "label": "certified Georgia birth certificate",
+   "short": "Georgia birth certificate",
+   "kind": "paper",
+   "group": "birth",
+   "shape": "certificate"
+  },
+  "il_birth_certificate": {
+   "label": "certified Illinois birth certificate",
+   "short": "Illinois birth certificate",
+   "kind": "paper",
+   "group": "birth",
+   "shape": "certificate"
+  },
+  "us_passport": {
+   "label": "US passport, not expired",
+   "short": "US passport",
+   "kind": "paper",
+   "group": "photo",
+   "shape": "booklet"
+  },
+  "report_of_birth_abroad": {
+   "label": "Consular Report of Birth Abroad",
+   "kind": "paper",
+   "group": "birth"
+  },
+  "naturalization_certificate": {
+   "label": "Certificate of Naturalization",
+   "kind": "paper",
+   "group": "birth"
+  },
+  "citizenship_certificate": {
+   "label": "Certificate of Citizenship",
+   "kind": "paper",
+   "group": "birth"
+  },
+  "ssn_known": {
+   "label": "you know your full Social Security number",
+   "kind": "fact",
+   "group": "ssn",
+   "hint": "Do not type it here"
+  },
+  "shelter_letter": {
+   "label": "letter from a shelter or halfway house",
+   "kind": "paper",
+   "group": "address",
+   "hint": "On its letterhead, from the last 6 months"
+  },
+  "bank_statement": {
+   "label": "bank or credit card statement",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From the last 90 days"
+  },
+  "utility_bill": {
+   "label": "utility or phone bill",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From the last 90 days"
+  },
+  "pay_stub": {
+   "label": "printed pay stub",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From the last 6 months"
+  },
+  "lease": {
+   "label": "current signed lease",
+   "kind": "paper",
+   "group": "address"
+  },
+  "medical_bill": {
+   "label": "medical bill or benefits statement",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From the last 90 days"
+  },
+  "government_letter": {
+   "label": "letter from a government agency",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From the last 90 days"
+  },
+  "voter_card": {
+   "label": "voter registration card",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From this year, last year or the last 6 months"
+  },
+  "vehicle_insurance": {
+   "label": "car insurance card or policy",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From the last 6 months"
+  },
+  "vehicle_registration": {
+   "label": "car registration",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From the last 6 months"
+  },
+  "w2_form": {
+   "label": "W-2 form with your full Social Security number",
+   "kind": "paper",
+   "group": "ssn"
+  },
+  "second_address_paper": {
+   "label": "second address paper of a kind you already ticked",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From a different company or account"
+  },
+  "uncertified_ga_birth": {
+   "label": "hospital or uncertified copy of your Georgia birth certificate",
+   "kind": "paper",
+   "group": "birth"
+  }
+ }
+}

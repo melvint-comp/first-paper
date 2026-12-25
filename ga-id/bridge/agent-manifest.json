@@ -1,0 +1,12 @@
+{
+ "brand": "Georgia ID cards rule desk (unofficial)",
+ "networks": [
+  {
+   "name": "ga_id_card"
+  }
+ ],
+ "actions": {
+  "version": 1,
+  "module": "./bridge-actions.js"
+ }
+}

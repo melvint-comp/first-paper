@@ -1,0 +1,292 @@
+{
+ "file": {
+  "format": "first-paper-office/1",
+  "id": "il-id",
+  "name": "Illinois ID cards",
+  "office": "Illinois Secretary of State",
+  "jurisdiction": "Illinois",
+  "network": "il_id_card_rules",
+  "scope": "People with a Social Security number who live in Illinois and want a first standard ID card. A REAL ID has other rules, which are not covered.",
+  "sources": {
+   "rule": {
+    "title": "92 Illinois Administrative Code 1030, Appendix B",
+    "url": "https://www.law.cornell.edu/regulations/illinois/Ill-Admin-Code-tit-92-1030-app-B",
+    "type": "regulation, unofficial copy",
+    "host": "Cornell Law School",
+    "dated": "Last change listed: 1 July 2024",
+    "checked": "2026-12-26",
+    "saved": "il_admin_b2.html"
+   },
+   "list": {
+    "title": "Secretary of State list of accepted documents, DSD X 173.11",
+    "url": "https://villageoffranklinpark.com/assets/1/7/Standard_DL_or_ID_Acceptable_Document_List.pdf",
+    "type": "official form, unofficial copy",
+    "host": "Village of Franklin Park",
+    "dated": "March 2023",
+    "checked": "2026-12-26",
+    "saved": "il_id_list.pdf"
+   }
+  },
+  "notes": [
+   {
+    "text": "One paper can count for more than one group. For example, a Social Security card can show both your signature and your number. The state's list says so. We read a copy from March 2023, which is older than the regulation's last change, so ask the office if you plan to rely on this.",
+    "source": "list",
+    "quote": "One document may satisfy more than one group."
+   },
+   {
+    "text": "If you had an Illinois license or ID card before, you may need less. The regulation has easier rules for renewing one, even one that has expired. This site covers only a first card.",
+    "source": "rule",
+    "quote": "need only present the expiring or recently expired (less than one year) driver's license or identification card"
+   },
+   {
+    "text": "Staff may accept or refuse any paper.",
+    "source": "rule",
+    "quote": "has the right to accept or refuse any document"
+   },
+   {
+    "text": "Photocopies are not accepted.",
+    "source": "rule",
+    "quote": "Photocopies will not be accepted."
+   }
+  ],
+  "procedures": [
+   {
+    "id": "card",
+    "label": "Apply for a standard Illinois ID card",
+    "gives": [
+     "il_id_card"
+    ],
+    "requires": [
+     {
+      "id": "signature",
+      "label": "One paper with your signature (Group A)",
+      "source": "rule",
+      "quote": "GROUP A (Written Signature)",
+      "anyOf": [
+       "social_security_card",
+       "payment_card",
+       "medicare_card",
+       "driver_license",
+       "ga_id_card",
+       "other_state_id",
+       "us_passport",
+       "foreign_passport",
+       "military_id"
+      ],
+      "omits": "canceled checks, court orders, loan papers, military service records, immigration papers, and some expired IDs"
+     },
+     {
+      "id": "birth_date",
+      "label": "One proof of your date of birth (Group B)",
+      "source": "rule",
+      "quote": "GROUP B (Proof of Date of Birth)",
+      "anyOf": [
+       "il_birth_certificate",
+       "ga_birth_certificate",
+       "school_transcript",
+       "ssa_award_letter",
+       "us_passport",
+       "military_id",
+       "naturalization_certificate",
+       "citizenship_certificate"
+      ],
+      "omits": "birth certificates from other US states, which are accepted too, adoption records, military service records, immigration papers, and some expired IDs"
+     },
+     {
+      "id": "ssn",
+      "label": "One paper with your full Social Security number (Group C)",
+      "source": "rule",
+      "quote": "Group C documents must contain the applicant's name and full social security number.",
+      "also": [
+       {
+        "source": "list",
+        "quote": "One document may satisfy more than one group."
+       }
+      ],
+      "anyOf": [
+       "social_security_card",
+       "w2_form",
+       "pay_stub_ssn",
+       "ssa_award_letter"
+      ],
+      "omits": "SSA-1099 forms and military papers"
+     },
+     {
+      "id": "address",
+      "label": "One paper with your Illinois address (Group D)",
+      "source": "rule",
+      "quote": "Group D documents must contain the applicant's first and last name and full residence address.",
+      "also": [
+       {
+        "source": "rule",
+        "quote": "a homeless status certification"
+       }
+      ],
+      "anyOf": [
+       "bank_statement",
+       "utility_bill",
+       "pay_stub",
+       "lease",
+       "medical_bill",
+       "government_letter",
+       "voter_card",
+       "homeless_certification"
+      ],
+      "omits": "canceled checks, credit reports, deeds, home insurance policies, pension statements and school papers"
+     }
+    ]
+   }
+  ]
+ },
+ "items": {
+  "il_id_card": {
+   "label": "Illinois ID card",
+   "kind": "paper",
+   "group": "photo",
+   "hint": "Not expired",
+   "shape": "card"
+  },
+  "social_security_card": {
+   "label": "Social Security card",
+   "kind": "paper",
+   "group": "ssn"
+  },
+  "payment_card": {
+   "label": "signed credit or debit card",
+   "kind": "paper",
+   "group": "other",
+   "hint": "A major brand"
+  },
+  "medicare_card": {
+   "label": "Medicare card with suffix A, J, H, M or T",
+   "kind": "paper",
+   "group": "other"
+  },
+  "driver_license": {
+   "label": "US driver's license, not expired",
+   "kind": "paper",
+   "group": "photo"
+  },
+  "ga_id_card": {
+   "label": "Georgia ID card",
+   "kind": "paper",
+   "group": "photo",
+   "hint": "Not expired",
+   "shape": "card"
+  },
+  "other_state_id": {
+   "label": "ID card from another US state, not expired",
+   "kind": "paper",
+   "group": "photo"
+  },
+  "us_passport": {
+   "label": "US passport, not expired",
+   "short": "US passport",
+   "kind": "paper",
+   "group": "photo",
+   "shape": "booklet"
+  },
+  "foreign_passport": {
+   "label": "foreign passport, not expired",
+   "kind": "paper",
+   "group": "photo"
+  },
+  "military_id": {
+   "label": "military, military dependent or veteran's photo ID",
+   "kind": "paper",
+   "group": "photo"
+  },
+  "il_birth_certificate": {
+   "label": "certified Illinois birth certificate",
+   "short": "Illinois birth certificate",
+   "kind": "paper",
+   "group": "birth",
+   "shape": "certificate"
+  },
+  "ga_birth_certificate": {
+   "label": "certified Georgia birth certificate",
+   "short": "Georgia birth certificate",
+   "kind": "paper",
+   "group": "birth",
+   "shape": "certificate"
+  },
+  "school_transcript": {
+   "label": "certified school or college transcript",
+   "kind": "paper",
+   "group": "birth",
+   "hint": "With your full name and date of birth"
+  },
+  "ssa_award_letter": {
+   "label": "Social Security award letter in your own name",
+   "kind": "paper",
+   "group": "ssn",
+   "hint": "You are the main person it pays"
+  },
+  "naturalization_certificate": {
+   "label": "Certificate of Naturalization",
+   "kind": "paper",
+   "group": "birth"
+  },
+  "citizenship_certificate": {
+   "label": "Certificate of Citizenship",
+   "kind": "paper",
+   "group": "birth"
+  },
+  "w2_form": {
+   "label": "W-2 form with your full Social Security number",
+   "kind": "paper",
+   "group": "ssn"
+  },
+  "pay_stub_ssn": {
+   "label": "pay stub that shows your full Social Security number",
+   "kind": "paper",
+   "group": "ssn"
+  },
+  "bank_statement": {
+   "label": "bank or credit card statement",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From the last 90 days"
+  },
+  "utility_bill": {
+   "label": "utility or phone bill",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From the last 90 days"
+  },
+  "pay_stub": {
+   "label": "printed pay stub",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From the last 6 months"
+  },
+  "lease": {
+   "label": "current signed lease",
+   "kind": "paper",
+   "group": "address"
+  },
+  "medical_bill": {
+   "label": "medical bill or benefits statement",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From the last 90 days"
+  },
+  "government_letter": {
+   "label": "letter from a government agency",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From the last 90 days"
+  },
+  "voter_card": {
+   "label": "voter registration card",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From this year, last year or the last 6 months"
+  },
+  "homeless_certification": {
+   "label": "Illinois homeless status certification",
+   "kind": "paper",
+   "group": "address"
+  }
+ }
+}

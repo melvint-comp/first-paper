@@ -1,0 +1,12 @@
+{
+ "brand": "Illinois birth records rule desk (unofficial)",
+ "networks": [
+  {
+   "name": "il_birth_records"
+  }
+ ],
+ "actions": {
+  "version": 1,
+  "module": "./bridge-actions.js"
+ }
+}

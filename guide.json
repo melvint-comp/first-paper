@@ -1,0 +1,604 @@
+{
+ "items": {
+  "driver_license": {
+   "label": "US driver's license, not expired",
+   "kind": "paper",
+   "group": "photo"
+  },
+  "ga_photo_expired_1y": {
+   "label": "Georgia driver's license or ID card that expired in the last year",
+   "kind": "paper",
+   "group": "photo"
+  },
+  "photo_id_expired_6m": {
+   "label": "driver's license or state ID card that expired in the last 6 months",
+   "kind": "paper",
+   "group": "photo"
+  },
+  "ga_id_card": {
+   "label": "Georgia ID card",
+   "kind": "paper",
+   "group": "photo",
+   "hint": "Not expired",
+   "shape": "card"
+  },
+  "il_id_card": {
+   "label": "Illinois ID card",
+   "kind": "paper",
+   "group": "photo",
+   "hint": "Not expired",
+   "shape": "card"
+  },
+  "other_state_id": {
+   "label": "ID card from another US state, not expired",
+   "kind": "paper",
+   "group": "photo"
+  },
+  "us_passport": {
+   "label": "US passport, not expired",
+   "short": "US passport",
+   "kind": "paper",
+   "group": "photo",
+   "shape": "booklet"
+  },
+  "us_passport_expired": {
+   "label": "expired US passport, undamaged",
+   "kind": "paper",
+   "group": "photo",
+   "hint": "One that was valid for 10 years, or 5 years if you got it before age 16"
+  },
+  "foreign_passport": {
+   "label": "foreign passport, not expired",
+   "kind": "paper",
+   "group": "photo"
+  },
+  "military_id": {
+   "label": "military, military dependent or veteran's photo ID",
+   "kind": "paper",
+   "group": "photo"
+  },
+  "weapons_license": {
+   "label": "Georgia weapons carry license with photo",
+   "kind": "paper",
+   "group": "photo"
+  },
+  "consulate_card": {
+   "label": "consulate card, not expired",
+   "kind": "paper",
+   "group": "photo"
+  },
+  "twic_card": {
+   "label": "TWIC transport worker card, not expired",
+   "kind": "paper",
+   "group": "photo"
+  },
+  "school_photo_id": {
+   "label": "current school or college photo ID",
+   "kind": "paper",
+   "group": "photo",
+   "hint": "With an ID number and your signature"
+  },
+  "corrections_id": {
+   "label": "Department of Corrections ID card",
+   "kind": "paper",
+   "group": "photo"
+  },
+  "employer_photo_id": {
+   "label": "employer photo ID card",
+   "kind": "paper",
+   "group": "photo"
+  },
+  "photo_debit_card": {
+   "label": "debit card with your picture on it",
+   "kind": "paper",
+   "group": "photo"
+  },
+  "ga_birth_certificate": {
+   "label": "certified Georgia birth certificate",
+   "short": "Georgia birth certificate",
+   "kind": "paper",
+   "group": "birth",
+   "shape": "certificate"
+  },
+  "il_birth_certificate": {
+   "label": "certified Illinois birth certificate",
+   "short": "Illinois birth certificate",
+   "kind": "paper",
+   "group": "birth",
+   "shape": "certificate"
+  },
+  "report_of_birth_abroad": {
+   "label": "Consular Report of Birth Abroad",
+   "kind": "paper",
+   "group": "birth"
+  },
+  "naturalization_certificate": {
+   "label": "Certificate of Naturalization",
+   "kind": "paper",
+   "group": "birth"
+  },
+  "citizenship_certificate": {
+   "label": "Certificate of Citizenship",
+   "kind": "paper",
+   "group": "birth"
+  },
+  "uncertified_ga_birth": {
+   "label": "hospital or uncertified copy of your Georgia birth certificate",
+   "kind": "paper",
+   "group": "birth"
+  },
+  "school_transcript": {
+   "label": "certified school or college transcript",
+   "kind": "paper",
+   "group": "birth",
+   "hint": "With your full name and date of birth"
+  },
+  "early_records": {
+   "label": "early records of your birth",
+   "kind": "paper",
+   "group": "birth",
+   "hint": "Such as a hospital, baptism or early school record"
+  },
+  "bank_statement": {
+   "label": "bank or credit card statement",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From the last 90 days"
+  },
+  "utility_bill": {
+   "label": "utility or phone bill",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From the last 90 days"
+  },
+  "pay_stub": {
+   "label": "printed pay stub",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From the last 6 months"
+  },
+  "medical_bill": {
+   "label": "medical bill or benefits statement",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From the last 90 days"
+  },
+  "government_letter": {
+   "label": "letter from a government agency",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From the last 90 days"
+  },
+  "lease": {
+   "label": "current signed lease",
+   "kind": "paper",
+   "group": "address"
+  },
+  "voter_card": {
+   "label": "voter registration card",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From this year, last year or the last 6 months"
+  },
+  "vehicle_insurance": {
+   "label": "car insurance card or policy",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From the last 6 months"
+  },
+  "vehicle_registration": {
+   "label": "car registration",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From the last 6 months"
+  },
+  "health_insurance_card": {
+   "label": "medical insurance card",
+   "kind": "paper",
+   "group": "address",
+   "hint": "With your address, from the last 6 months"
+  },
+  "public_assistance_card": {
+   "label": "public assistance card",
+   "kind": "paper",
+   "group": "address"
+  },
+  "second_address_paper": {
+   "label": "second address paper of a kind you already ticked",
+   "kind": "paper",
+   "group": "address",
+   "hint": "From a different company or account"
+  },
+  "shelter_letter": {
+   "label": "letter from a shelter or halfway house",
+   "kind": "paper",
+   "group": "address",
+   "hint": "On its letterhead, from the last 6 months"
+  },
+  "homeless_certification": {
+   "label": "Illinois homeless status certification",
+   "kind": "paper",
+   "group": "address"
+  },
+  "ssn_known": {
+   "label": "you know your full Social Security number",
+   "kind": "fact",
+   "group": "ssn",
+   "hint": "Do not type it here"
+  },
+  "social_security_card": {
+   "label": "Social Security card",
+   "kind": "paper",
+   "group": "ssn"
+  },
+  "w2_form": {
+   "label": "W-2 form with your full Social Security number",
+   "kind": "paper",
+   "group": "ssn"
+  },
+  "pay_stub_ssn": {
+   "label": "pay stub that shows your full Social Security number",
+   "kind": "paper",
+   "group": "ssn"
+  },
+  "ssa_award_letter": {
+   "label": "Social Security award letter in your own name",
+   "kind": "paper",
+   "group": "ssn",
+   "hint": "You are the main person it pays"
+  },
+  "payment_card": {
+   "label": "signed credit or debit card",
+   "kind": "paper",
+   "group": "other",
+   "hint": "A major brand"
+  },
+  "medicare_card": {
+   "label": "Medicare card with suffix A, J, H, M or T",
+   "kind": "paper",
+   "group": "other"
+  },
+  "witness_affidavit": {
+   "label": "affidavit from someone who can identify you",
+   "kind": "paper",
+   "group": "other"
+  },
+  "prison_intake_sheet": {
+   "label": "dated prison intake sheet with your photo",
+   "kind": "paper",
+   "group": "other",
+   "hint": "If you are in prison now"
+  },
+  "release_papers_and_prison_id": {
+   "label": "prison release papers and prison photo ID",
+   "kind": "paper",
+   "group": "other",
+   "hint": "Released in the last 6 months, with your current address on the release papers"
+  },
+  "parent_with_id": {
+   "label": "a parent named on the certificate",
+   "kind": "helper",
+   "group": "helper",
+   "hint": "They have valid photo ID",
+   "acts": "a parent asks for the birth certificate"
+  },
+  "sibling_or_child_with_id": {
+   "label": "an adult brother, sister or child",
+   "kind": "helper",
+   "group": "helper",
+   "hint": "They have valid photo ID and their own birth certificate, which names one of the same parents",
+   "acts": "an adult brother, sister or child asks for the birth certificate"
+  },
+  "grandparent_with_id": {
+   "label": "a grandparent",
+   "kind": "helper",
+   "group": "helper",
+   "hint": "They have photo ID and your parent's birth certificate",
+   "acts": "a grandparent asks for the birth certificate"
+  },
+  "lawyer": {
+   "label": "a lawyer",
+   "kind": "helper",
+   "group": "helper",
+   "hint": "They will ask in writing and show who they represent",
+   "acts": "a lawyer asks for the birth certificate"
+  },
+  "spouse_letter": {
+   "label": "your husband or wife",
+   "kind": "helper",
+   "group": "helper",
+   "hint": "They have your marriage certificate and your notarized letter",
+   "acts": "your husband or wife asks for the birth certificate"
+  },
+  "notarized_agent": {
+   "label": "someone with your written, notarized permission",
+   "kind": "helper",
+   "group": "helper",
+   "hint": "They have their own photo ID",
+   "acts": "someone with your notarized permission asks for the birth certificate"
+  },
+  "partner_agency": {
+   "label": "you are homeless and already get services from an agency in Georgia's birth certificate partnership",
+   "kind": "situation",
+   "group": "situation",
+   "hint": "The agency must work with DBHDD, the state's behavioral health department, and must have signed up. Ask it first",
+   "acts": "you are homeless and a partner agency asks for the birth certificate"
+  },
+  "il_homeless_agency": {
+   "label": "you are homeless and an agency, lawyer or school liaison in Illinois helps you",
+   "kind": "situation",
+   "group": "situation",
+   "hint": "They must know your housing situation and fill in the state's form with you",
+   "acts": "you are homeless and an Illinois agency, lawyer or school liaison asks for the birth certificate"
+  }
+ },
+ "journeys": {
+  "places": {
+   "GA": {
+    "name": "Georgia",
+    "birth": {
+     "office": "ga-records",
+     "item": "ga_birth_certificate"
+    },
+    "id": {
+     "office": "ga-id",
+     "item": "ga_id_card"
+    }
+   },
+   "IL": {
+    "name": "Illinois",
+    "birth": {
+     "office": "il-records",
+     "item": "il_birth_certificate"
+    },
+    "id": {
+     "office": "il-id",
+     "item": "il_id_card"
+    }
+   }
+  },
+  "always": [
+   "us-passport"
+  ],
+  "issues": {
+   "ga-records": [
+    "ga_birth_certificate"
+   ],
+   "ga-id": [
+    "ga_id_card"
+   ],
+   "il-records": [
+    "il_birth_certificate"
+   ],
+   "il-id": [
+    "il_id_card"
+   ],
+   "us-passport": [
+    "us_passport"
+   ]
+  },
+  "notFor": {
+   "GA": [
+    "il_birth_certificate",
+    "report_of_birth_abroad",
+    "naturalization_certificate",
+    "citizenship_certificate"
+   ],
+   "IL": [
+    "ga_birth_certificate",
+    "uncertified_ga_birth",
+    "report_of_birth_abroad",
+    "naturalization_certificate",
+    "citizenship_certificate"
+   ]
+  },
+  "groups": {
+   "photo": "Photo ID",
+   "birth": "Birth and citizenship papers",
+   "address": "Papers with your name and current address",
+   "ssn": "Social Security",
+   "other": "Other papers",
+   "helper": "People who could ask for your birth certificate",
+   "situation": "Your situation"
+  },
+  "scenarios": [
+   {
+    "id": "ga",
+    "label": "Born and living in Georgia, no photo ID",
+    "born": "GA",
+    "live": "GA",
+    "want": "id",
+    "have": [
+     "social_security_card",
+     "ssn_known",
+     "pay_stub",
+     "bank_statement",
+     "utility_bill"
+    ]
+   },
+   {
+    "id": "il",
+    "label": "The same papers, born and living in Illinois",
+    "born": "IL",
+    "live": "IL",
+    "want": "id",
+    "have": [
+     "social_security_card",
+     "ssn_known",
+     "pay_stub",
+     "bank_statement",
+     "utility_bill"
+    ]
+   },
+   {
+    "id": "il-ga",
+    "label": "The same papers, born in Illinois, living in Georgia",
+    "born": "IL",
+    "live": "GA",
+    "want": "id",
+    "have": [
+     "social_security_card",
+     "ssn_known",
+     "pay_stub",
+     "bank_statement",
+     "utility_bill"
+    ]
+   },
+   {
+    "id": "ga-il",
+    "label": "The same papers, born in Georgia, living in Illinois",
+    "born": "GA",
+    "live": "IL",
+    "want": "id",
+    "have": [
+     "social_security_card",
+     "ssn_known",
+     "pay_stub",
+     "bank_statement",
+     "utility_bill"
+    ]
+   }
+  ]
+ },
+ "desks": {
+  "ga-records": {
+   "base": "https://melvint-comp.github.io/first-paper/ga-records",
+   "network": "ga_birth_records",
+   "tool": "first_paper_ga_records_ga_birth_records",
+   "name": "Georgia birth records",
+   "asks": [
+    "driver_license",
+    "ga_photo_expired_1y",
+    "ga_id_card",
+    "il_id_card",
+    "other_state_id",
+    "us_passport",
+    "foreign_passport",
+    "military_id",
+    "weapons_license",
+    "consulate_card",
+    "twic_card",
+    "school_photo_id",
+    "corrections_id",
+    "parent_with_id",
+    "sibling_or_child_with_id",
+    "grandparent_with_id",
+    "lawyer",
+    "partner_agency",
+    "spouse_letter",
+    "employer_photo_id",
+    "photo_debit_card"
+   ]
+  },
+  "ga-id": {
+   "base": "https://melvint-comp.github.io/first-paper/ga-id",
+   "network": "ga_id_card",
+   "tool": "first_paper_ga_id_ga_id_card",
+   "name": "Georgia ID cards",
+   "asks": [
+    "ga_birth_certificate",
+    "il_birth_certificate",
+    "us_passport",
+    "report_of_birth_abroad",
+    "naturalization_certificate",
+    "citizenship_certificate",
+    "ssn_known",
+    "shelter_letter",
+    "bank_statement",
+    "utility_bill",
+    "pay_stub",
+    "lease",
+    "medical_bill",
+    "government_letter",
+    "voter_card",
+    "vehicle_insurance",
+    "vehicle_registration",
+    "w2_form",
+    "second_address_paper",
+    "uncertified_ga_birth"
+   ]
+  },
+  "il-records": {
+   "base": "https://melvint-comp.github.io/first-paper/il-records",
+   "network": "il_birth_records",
+   "tool": "first_paper_il_records_il_birth_records",
+   "name": "Illinois birth records",
+   "asks": [
+    "driver_license",
+    "il_id_card",
+    "ga_id_card",
+    "other_state_id",
+    "us_passport",
+    "military_id",
+    "photo_id_expired_6m",
+    "utility_bill",
+    "medical_bill",
+    "bank_statement",
+    "government_letter",
+    "health_insurance_card",
+    "vehicle_insurance",
+    "voter_card",
+    "pay_stub",
+    "prison_intake_sheet",
+    "release_papers_and_prison_id",
+    "parent_with_id",
+    "lawyer",
+    "notarized_agent",
+    "il_homeless_agency",
+    "public_assistance_card",
+    "vehicle_registration"
+   ]
+  },
+  "il-id": {
+   "base": "https://melvint-comp.github.io/first-paper/il-id",
+   "network": "il_id_card_rules",
+   "tool": "first_paper_il_id_il_id_card_rules",
+   "name": "Illinois ID cards",
+   "asks": [
+    "social_security_card",
+    "payment_card",
+    "medicare_card",
+    "driver_license",
+    "ga_id_card",
+    "other_state_id",
+    "us_passport",
+    "foreign_passport",
+    "military_id",
+    "il_birth_certificate",
+    "ga_birth_certificate",
+    "school_transcript",
+    "ssa_award_letter",
+    "naturalization_certificate",
+    "citizenship_certificate",
+    "w2_form",
+    "pay_stub_ssn",
+    "bank_statement",
+    "utility_bill",
+    "pay_stub",
+    "lease",
+    "medical_bill",
+    "government_letter",
+    "voter_card",
+    "homeless_certification"
+   ]
+  },
+  "us-passport": {
+   "base": "https://melvint-comp.github.io/first-paper/us-passport",
+   "network": "us_passport_rules",
+   "tool": "first_paper_us_passport_us_passport_rules",
+   "name": "US passports",
+   "asks": [
+    "ga_birth_certificate",
+    "il_birth_certificate",
+    "driver_license",
+    "ga_id_card",
+    "il_id_card",
+    "other_state_id",
+    "military_id",
+    "us_passport_expired",
+    "witness_affidavit",
+    "early_records"
+   ]
+  }
+ }
+}

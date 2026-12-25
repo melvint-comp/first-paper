@@ -1,0 +1,12 @@
+{
+ "brand": "Georgia birth records rule desk (unofficial)",
+ "networks": [
+  {
+   "name": "ga_birth_records"
+  }
+ ],
+ "actions": {
+  "version": 1,
+  "module": "./bridge-actions.js"
+ }
+}

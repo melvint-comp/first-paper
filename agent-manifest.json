@@ -1,0 +1,43 @@
+{
+ "brand": "First Paper",
+ "networks": [
+  {
+   "name": "first_paper",
+   "front_man": "first_paper_guide",
+   "hocon": "./first_paper.network.json",
+   "description": "Asks several offices' rule desks which papers they need, then finds a route, or shows where the rules go round in a circle. Unofficial.",
+   "tags": [
+    "unofficial",
+    "documents"
+   ],
+   "sample_queries": [
+    "Is there a route with the papers I ticked?"
+   ]
+  }
+ ],
+ "llm_router": {
+  "base_url": "https://melvint-comp.github.io/first-paper/model/v1",
+  "mock": true
+ },
+ "allowed_peers": [
+  "https://melvint-comp.github.io"
+ ],
+ "peer_policy": {
+  "mode": "closed",
+  "deny_origins": []
+ },
+ "deployment": {
+  "mode": "static",
+  "self_contained_runtime": true,
+  "browser_mock": false,
+  "direct_byok": true
+ },
+ "actions": {
+  "version": 1,
+  "module": "./site-actions.js",
+  "agentTools": [
+   "get_situation",
+   "find_route"
+  ]
+ }
+}

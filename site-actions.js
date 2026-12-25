@@ -1,0 +1,2 @@
+const none={type:'object',properties:{},additionalProperties:false};
+export const registerActions=a=>{a.register({name:'get_situation',description:'Read the goal and which rule desks to ask. The papers ticked are not included.',effect:'read',inputSchema:none,execute:async()=>firstPaper.situation()});a.register({name:'find_route',description:'Calculate the route, or the circle that blocks it, from the rules the desks gave and the papers ticked on the page.',effect:'read',inputSchema:none,execute:async()=>firstPaper.findRoute()})};
