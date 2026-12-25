@@ -20,7 +20,9 @@ let shown=false;
 function show(r){shown=true;const bad=[...r.missing,...Object.keys(r.refused)],retry=el('p',{},el('button',{type:'button',className:'button',id:'retry',onclick:()=>{bad.forEach(id=>delete S.received[id]);ask()}},'Ask those desks again'));
   const act=el('p',{},el('a',{href:'#caseworker'},'Try other changes in the caseworker view'));
   $('#result').replaceChildren(answerView(r.a,{items,offices:r.offices,extra:{names,retry,act}}));firstPaper.answer=r.a;$('#answer-title').focus();$('#answer-title').scrollIntoView({block:'start'});say(title(r.a,items));caseworker.draw()}
-const clear=()=>{shown=false;delete firstPaper.answer;$('#result').replaceChildren()};
+const clear=()=>{agent.stop();shown=false;delete firstPaper.answer;$('#result').replaceChildren()};
+/** After permission: starts loading the approved desks' public files side by side. The engine then finds them in the browser's cache instead of waiting for each in turn. */
+const warm=id=>{const d=desks[id];for(const f of ['agent-manifest.json',d.network+'.network.json','bridge/action-bridge.html','bridge/agent-manifest.json','bridge/bridge-actions.js','desk-actions.js'])fetch(`${d.base}/${f}`,{credentials:'omit'}).catch(()=>0)};
 /** Asks permission once for the named desks, then runs the agent network. */
 function ask(box=$('#result'),then){const p=current(),need=missingDesks(p);if(!need.length)return then?then():show(answer());
   const go=el('button',{type:'button',className:'button',id:'allow'},need.length===1?'Ask this desk':`Ask these ${need.length} desks`),stop=el('button',{type:'button',className:'plain',id:'decline'},'Do not ask');
@@ -28,8 +30,9 @@ function ask(box=$('#result'),then){const p=current(),need=missingDesks(p);if(!n
   box.replaceChildren(el('div',{className:'consentbox'},h,el('p',{},`It will ask ${need.length===1?'this rule desk':'these rule desks'}. They are run by this project, not by the offices.`),el('ul',{},need.map(id=>el('li',{},`${desks[id].name}, at ${desks[id].base.replace(/^https?:\/\//,'')}`))),el('p',{},'Each gets only this question: “'+QUESTION+'” Your papers are not sent.'),el('p',{},go,stop)));h.focus();h.scrollIntoView({block:'nearest'});
   stop.onclick=()=>{box.replaceChildren(el('div',{className:'answer unknown','data-status':'declined'},el('h2',{tabIndex:-1,id:'answer-title'},'No answer, because the desks were not asked'),el('p',{},'First Paper cannot look for a route without their rules. This does not mean there is no route.'),el('p',{},el('button',{type:'button',className:'button',onclick:()=>ask(box,then)},'Choose again'))));$('#answer-title').focus()};
   go.onclick=async()=>{box.replaceChildren(el('div',{className:'answer','data-status':'loading'},el('h2',{tabIndex:-1},'Asking the rule desks'),el('ul',{id:'waiting',className:'waiting'},need.map(id=>el('li',{'data-desk':id},desks[id].name,el('span',{},': waiting'))))));box.querySelector('h2').focus();say('Asking the rule desks.');
-    shown=false;agent.approved={hosts:new Set(need.map(id=>new URL(desks[id].base).host)),question:QUESTION};let problem='';
-    try{await agent.run('Is there a route with the papers I ticked?')}catch(e){problem=e.message}finally{agent.approved={hosts:new Set(),question:''}}
+    shown=false;agent.approved={hosts:new Set(need.map(id=>new URL(desks[id].base).host)),question:QUESTION};need.forEach(warm);let problem='';
+    try{await agent.run('Is there a route with the papers I ticked?')}catch(e){if(e.stopped)return;problem=e.message}
+    agent.approved={hosts:new Set(),question:''};
     if(then){then();return}
     if(!shown&&current()){if(missingDesks(current()).length===0)show(answer());else if(problem){box.replaceChildren(el('div',{className:'answer unknown','data-status':'error'},el('h2',{tabIndex:-1,id:'answer-title'},'First Paper could not finish'),el('p',{},problem),el('p',{},'This does not mean there is no route.'),el('p',{},el('button',{type:'button',className:'button',onclick:()=>ask(box,then)},'Try again'))));$('#answer-title').focus()}else show(answer())}}}
 function drawWants(){const w=$('#wants');if(!S.born||!S.live){w.replaceChildren();$('#papers').replaceChildren();$('#step2').hidden=true;$('#step3').hidden=true;return}$('#step2').hidden=false;
