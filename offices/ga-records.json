@@ -1,0 +1,55 @@
+{
+ "format": "first-paper-office/1",
+ "id": "ga-records",
+ "name": "Georgia birth records",
+ "office": "Georgia State Office of Vital Records",
+ "jurisdiction": "Georgia",
+ "network": "ga_birth_records",
+ "scope": "Adults whose birth in Georgia is on file, from 1919 on. Adopted people have extra rules that are not covered.",
+ "sources": {
+  "web": {"title": "Birth records web page", "url": "https://dph.georgia.gov/ways-request-vital-record/birth", "type": "official page", "dated": "10 December 2026", "checked": "2026-12-26", "saved": "ga_ways.html"},
+  "form": {"title": "Request form 3918", "url": "https://dph.georgia.gov/document/document/request-search-birth-form-3918/download", "type": "official form", "dated": "Revised 2025", "checked": "2026-12-26", "saved": "dph_3918"},
+  "faq": {"title": "Certificate questions and answers", "url": "https://georgia.gov/faqs-about-certificates", "type": "official page", "dated": null, "checked": "2026-12-26", "saved": "gg_faq.html"},
+  "general": {"title": "Request vital records", "url": "https://georgia.gov/request-vital-records", "type": "official page", "dated": "June 2026", "checked": "2026-12-26", "saved": "gg_req.html"},
+  "rule": {"title": "Georgia Rule 511-1-3-.33", "url": "https://www.law.cornell.edu/regulations/georgia/Ga-Comp-R-Regs-R-511-1-3-.33", "type": "regulation, unofficial copy", "host": "Cornell Law School", "dated": null, "checked": "2026-12-26", "saved": "ga_rule_511_33.html"},
+  "partnership": {"title": "DBHDD Vital Records Partnership flyer", "url": "https://dbhdd.georgia.gov/document/document/dbhdd-vital-records-partnership-flyer-101223pdf/download", "type": "official flyer", "dated": "October 2023, from its file name", "checked": "2026-12-26", "saved": "dbhdd_flyer"},
+  "plan": {"title": "DBHDD quality management plan, 2025", "url": "https://dbhdd.georgia.gov/document/document/fy25-community-quality-improvement-plan-finalpdf/download", "type": "official page", "dated": "Fiscal year 2025", "checked": "2026-12-26", "saved": "dbhdd-fy25-plan.pdf"}
+ },
+ "notes": [
+  {"text": "The regulation also lets a legal guardian ask, and a person who shows that they need the certificate for a legal right or claim. This site does not cover those two.", "source": "rule", "quote": "A person who demonstrates that a certified copy of the birth certificate is needed to establish a legal right or claim."},
+  {"text": "The search fee is $25, and it is not refunded. First Paper does not check whether you can pay.", "source": "form", "quote": "The search fee is non-refundable."},
+  {"text": "Electronic or digital ID is not accepted.", "source": "web", "quote": "we do not accept electronic or digital forms of identification"}
+ ],
+ "procedures": [
+  {"id": "self", "label": "Ask for your own birth certificate", "gives": ["ga_birth_certificate"], "requires": [
+   {"id": "photo_id", "label": "Valid photo ID", "source": "web", "quote": "A valid physical government issued photo ID is required for verification purposes.", "also": [{"source": "form", "quote": "A photocopy of your valid photo ID such as one of the following"}],
+    "anyOf": ["driver_license", "ga_photo_expired_1y", "ga_id_card", "il_id_card", "other_state_id", "us_passport", "foreign_passport", "military_id", "weapons_license", "consulate_card", "twic_card", "school_photo_id", "corrections_id"],
+    "open": "The form says \"such as\", so its list may not be complete.",
+    "conflicts": [{"id": "photo-lists", "items": ["school_photo_id", "corrections_id", "consulate_card", "twic_card"], "text": "Official lists differ. The request form lists this ID. The birth records web page asks for \"government issued\" photo ID, and the questions page has a shorter list.", "reading": "First Paper follows the request form, because it is the office's own form and has the most detailed list. Ask before you pay.", "evidence": [{"source": "form", "quote": "Current School, University, or College Identification Card (unexpired with ID number and signature)"}, {"source": "faq", "quote": "we require a valid, unexpired government-issued photo ID"}]}]}
+  ]},
+  {"id": "parent", "label": "A parent asks for your birth certificate", "gives": ["ga_birth_certificate"], "requires": [
+   {"id": "parent", "label": "A parent named on the certificate, with photo ID", "source": "web", "quote": "Valid Photo Identification, must be listed as the parent on the certificate", "anyOf": ["parent_with_id"]}
+  ]},
+  {"id": "family", "label": "An adult brother, sister or child asks for your birth certificate", "gives": ["ga_birth_certificate"], "requires": [
+   {"id": "relative", "label": "Their photo ID, and their own birth certificate naming one of the same parents", "source": "web", "quote": "Birth certificate of the requestor, listing one of the same parents, and his or her valid government issued photo identification which includes signature", "anyOf": ["sibling_or_child_with_id"]}
+  ]},
+  {"id": "grandparent", "label": "A grandparent asks for your birth certificate", "gives": ["ga_birth_certificate"], "requires": [
+   {"id": "grandparent", "label": "Their photo ID, and your parent's birth certificate", "source": "form", "quote": "Must provide proof of relationship such as the birth certificate of the registrant's parent.", "also": [{"source": "form", "quote": "include the signature and picture ID of the requestor and the proper fee"}], "anyOf": ["grandparent_with_id"]}
+  ]},
+  {"id": "lawyer", "label": "A lawyer asks for your birth certificate", "gives": ["ga_birth_certificate"], "requires": [
+   {"id": "lawyer", "label": "A signed, notarized letter on the lawyer's letterhead, with a bar number", "source": "rule", "quote": "may be issued only to the following persons or their legal representatives", "also": [{"source": "form", "quote": "provide a notarized letter on letterhead signed by the attorney"}], "anyOf": ["lawyer"],
+    "conflicts": [{"id": "lawyer-client", "text": "The regulation lets the legal representative of the person named on the certificate ask. The request form says the lawyer must represent an immediate family member.", "reading": "First Paper follows the regulation, because it is the law the form is based on. The lawyer should confirm this with the office.", "evidence": [{"source": "rule", "quote": "The person whose birth is recorded on the certificate"}, {"source": "form", "quote": "Must represent an immediate family member"}]}]}
+  ]},
+  {"id": "agency", "label": "A partner agency asks for your birth certificate", "gives": ["ga_birth_certificate"], "requires": [
+   {"id": "agency", "label": "You are homeless and get services from an agency that has joined the partnership", "source": "partnership", "quote": "an unexpired identification document is not required to submit a request through this partnership", "also": [{"source": "partnership", "quote": "individuals receiving services who are experiencing homelessness"}], "anyOf": ["partner_agency"],
+    "conflicts": [{"id": "flyer-age", "text": "The flyer dates from October 2023. A 2025 state plan describes the partnership more narrowly, for homeless people applying for disability benefits. We found no public page from 2026 that says it still runs.", "reading": "First Paper still lists it, because the state still publishes the flyer. Ask the agency whether it still does this, and whether you qualify.", "evidence": [{"source": "partnership", "quote": "Once an agency has signed up for this program, staff can submit requests online"}, {"source": "plan", "quote": "obtain birth certificates on behalf of homeless individuals applying for SSI/SSDI assistance"}]}]}
+  ]},
+  {"id": "spouse", "label": "Your husband or wife asks for your birth certificate", "gives": ["ga_birth_certificate"], "certainty": "unclear", "why": "The web page asks for a copy of your signature. The request form asks for a copy of your picture ID, which you may not have.", "evidence": [{"source": "web", "quote": "photocopy of the spouse’s signature, and a notarized letter from the spouse giving permission"}, {"source": "form", "quote": "photo copy of the spouse’s picture identification"}], "requires": [
+   {"id": "spouse", "label": "Marriage certificate and your notarized letter", "source": "web", "quote": "a notarized letter from the spouse giving permission", "anyOf": ["spouse_letter"]}
+  ]},
+  {"id": "other_photo", "label": "Ask with an employer ID or a debit card with your picture", "gives": ["ga_birth_certificate"], "certainty": "unclear", "why": "The state's general page lists these two. The birth records office's own form does not.", "evidence": [{"source": "general", "quote": "Debit Card with Picture"}, {"source": "general", "quote": "Employer ID Card"}], "requires": [
+   {"id": "other_photo", "label": "Employer ID card, or debit card with picture", "source": "general", "quote": "Valid forms of ID include, but are not limited to:", "anyOf": ["employer_photo_id", "photo_debit_card"]}
+  ]},
+  {"id": "statement", "label": "Ask whether the office would take a sworn statement", "gives": ["ga_birth_certificate"], "certainty": "unclear", "why": "The regulation says the office may ask for \"proof of the applicant's identity or a sworn statement\". The office's own instructions do not offer a sworn statement in place of photo ID.", "evidence": [{"source": "rule", "quote": "including without limitation proof of the applicant's identity or a sworn statement"}], "requires": []}
+ ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "first-paper",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Finds a route through several offices' paper rules for an ID card or birth certificate, or shows where they go round in a circle. Unofficial.",
+  "scripts": {
+    "start": "node app/serve.mjs",
+    "test": "node --test"
+  }
+}

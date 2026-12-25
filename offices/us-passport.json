@@ -1,0 +1,29 @@
+{
+ "format": "first-paper-office/1",
+ "id": "us-passport",
+ "name": "US passports",
+ "office": "US Department of State",
+ "jurisdiction": "United States",
+ "network": "us_passport_rules",
+ "scope": "Adults born in the United States who apply in person.",
+ "sources": {
+  "web": {"title": "Citizenship evidence web page", "url": "https://travel.state.gov/en/passports/apply/help/citizenship-evidence.html", "type": "official page", "dated": null, "checked": "2026-12-25", "saved": "state_citizenship_evidence.txt"},
+  "citizenship": {"title": "22 CFR 51.42", "url": "https://www.law.cornell.edu/cfr/text/22/51.42", "type": "regulation, unofficial copy", "host": "Cornell Law School", "dated": null, "checked": "2026-12-26", "saved": "cfr_51_43.html"},
+  "identity": {"title": "22 CFR 51.23", "url": "https://www.law.cornell.edu/cfr/text/22/51.23", "type": "regulation, unofficial copy", "host": "Cornell Law School", "dated": null, "checked": "2026-12-26", "saved": "gsccca.html"}
+ },
+ "notes": [{"text": "Passport fees are higher than ID card fees in both states. First Paper does not check fees."}],
+ "procedures": [
+  {"id": "birth", "label": "Apply for a passport with your birth certificate", "gives": ["us_passport"], "requires": [
+   {"id": "citizenship", "label": "A US birth certificate", "source": "citizenship", "quote": "A person born in the United States generally must submit a birth certificate.", "anyOf": ["ga_birth_certificate", "il_birth_certificate"]},
+   {"id": "identity", "label": "Government photo ID, or someone who can identify you", "source": "identity", "quote": "other identifying evidence which may include an affidavit of an identifying witness", "anyOf": ["driver_license", "ga_id_card", "il_id_card", "other_state_id", "military_id", "us_passport_expired", "witness_affidavit"]}
+  ]},
+  {"id": "old_passport", "label": "Apply for a passport with your expired passport", "gives": ["us_passport"], "requires": [
+   {"id": "citizenship", "label": "An undamaged US passport that was valid for the full period", "source": "web", "quote": "This means the passport is or was valid for 10 years if issued after the age of 16 and 5 years for children under 16.", "anyOf": ["us_passport_expired"]},
+   {"id": "identity", "label": "A previous passport, or other government photo ID", "source": "identity", "quote": "The applicant must establish his or her identity by the submission of a previous passport", "anyOf": ["us_passport_expired", "driver_license", "ga_id_card", "il_id_card", "other_state_id", "military_id"]}
+  ]},
+  {"id": "early", "label": "Apply for a passport with early records of your birth", "gives": ["us_passport"], "certainty": "unclear", "why": "The regulation allows other evidence if you cannot submit a birth certificate. The passport web page also asks for a delayed birth certificate or a Letter of No Record, which may not fit someone whose birth is on file.", "evidence": [{"source": "citizenship", "quote": "he or she must submit secondary evidence sufficient to establish to the satisfaction of the Department"}, {"source": "web", "quote": "A delayed birth certificate or a Letter of No Record, and"}], "requires": [
+   {"id": "early", "label": "Early records of your birth", "source": "citizenship", "quote": "Secondary evidence includes but is not limited to hospital birth certificates", "anyOf": ["early_records"]},
+   {"id": "identity", "label": "Government photo ID, or someone who can identify you", "source": "identity", "quote": "other identifying evidence which may include an affidavit of an identifying witness", "anyOf": ["driver_license", "ga_id_card", "il_id_card", "other_state_id", "military_id", "witness_affidavit"]}
+  ]}
+ ]
+}

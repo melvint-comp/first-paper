@@ -1,0 +1,121 @@
+{
+ "about": "FICTIONAL. A made-up third state, to show that a new state needs only data. It is never part of the site.",
+ "items": {
+  "ex_birth_certificate": {
+   "label": "certified Example State birth certificate",
+   "short": "Example State birth certificate",
+   "kind": "paper",
+   "group": "birth",
+   "shape": "certificate"
+  },
+  "ex_id_card": {
+   "label": "Example State ID card",
+   "kind": "paper",
+   "group": "photo",
+   "hint": "Not expired",
+   "shape": "card"
+  }
+ },
+ "place": {
+  "code": "EX",
+  "name": "Example State",
+  "birth": {
+   "office": "ex-records",
+   "item": "ex_birth_certificate"
+  },
+  "id": {
+   "office": "ex-id",
+   "item": "ex_id_card"
+  }
+ },
+ "offices": [
+  {
+   "format": "first-paper-office/1",
+   "id": "ex-records",
+   "name": "Example State birth records",
+   "office": "Example State Records Office (fictional)",
+   "jurisdiction": "Example State",
+   "network": "ex_birth_records",
+   "scope": "A made-up office for tests.",
+   "sources": {
+    "page": {
+     "title": "Made-up records page",
+     "url": "https://example.com/records",
+     "type": "official page",
+     "dated": null,
+     "checked": "2026-12-26",
+     "saved": null
+    }
+   },
+   "notes": [],
+   "procedures": [
+    {
+     "id": "own",
+     "label": "Ask for your own birth certificate",
+     "gives": [
+      "ex_birth_certificate"
+     ],
+     "requires": [
+      {
+       "id": "who",
+       "label": "Photo ID, or two address papers and a sworn statement",
+       "source": "page",
+       "quote": "Bring photo ID, or two address papers and a sworn statement.",
+       "anyOf": [
+        "ex_id_card",
+        "us_passport",
+        [
+         "bank_statement",
+         "utility_bill",
+         "witness_affidavit"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "format": "first-paper-office/1",
+   "id": "ex-id",
+   "name": "Example State ID cards",
+   "office": "Example State ID Office (fictional)",
+   "jurisdiction": "Example State",
+   "network": "ex_id_cards",
+   "scope": "A made-up office for tests.",
+   "sources": {
+    "page": {
+     "title": "Made-up ID page",
+     "url": "https://example.com/id",
+     "type": "official page",
+     "dated": null,
+     "checked": "2026-12-26",
+     "saved": null
+    }
+   },
+   "notes": [],
+   "procedures": [
+    {
+     "id": "first",
+     "label": "Apply for an ID card",
+     "gives": [
+      "ex_id_card"
+     ],
+     "requires": [
+      {
+       "id": "birth",
+       "label": "Birth certificate",
+       "source": "page",
+       "quote": "Bring a birth certificate.",
+       "anyOf": [
+        "ex_birth_certificate",
+        "ga_birth_certificate",
+        "il_birth_certificate"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

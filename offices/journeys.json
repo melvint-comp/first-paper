@@ -1,0 +1,27 @@
+{
+ "places": {
+  "GA": {"name": "Georgia", "birth": {"office": "ga-records", "item": "ga_birth_certificate"}, "id": {"office": "ga-id", "item": "ga_id_card"}},
+  "IL": {"name": "Illinois", "birth": {"office": "il-records", "item": "il_birth_certificate"}, "id": {"office": "il-id", "item": "il_id_card"}}
+ },
+ "always": ["us-passport"],
+ "issues": {"ga-records": ["ga_birth_certificate"], "ga-id": ["ga_id_card"], "il-records": ["il_birth_certificate"], "il-id": ["il_id_card"], "us-passport": ["us_passport"]},
+ "notFor": {
+  "GA": ["il_birth_certificate", "report_of_birth_abroad", "naturalization_certificate", "citizenship_certificate"],
+  "IL": ["ga_birth_certificate", "uncertified_ga_birth", "report_of_birth_abroad", "naturalization_certificate", "citizenship_certificate"]
+ },
+ "groups": {
+  "photo": "Photo ID",
+  "birth": "Birth and citizenship papers",
+  "address": "Papers with your name and current address",
+  "ssn": "Social Security",
+  "other": "Other papers",
+  "helper": "People who could ask for your birth certificate",
+  "situation": "Your situation"
+ },
+ "scenarios": [
+  {"id": "ga", "label": "Born and living in Georgia, no photo ID", "born": "GA", "live": "GA", "want": "id", "have": ["social_security_card", "ssn_known", "pay_stub", "bank_statement", "utility_bill"]},
+  {"id": "il", "label": "The same papers, born and living in Illinois", "born": "IL", "live": "IL", "want": "id", "have": ["social_security_card", "ssn_known", "pay_stub", "bank_statement", "utility_bill"]},
+  {"id": "il-ga", "label": "The same papers, born in Illinois, living in Georgia", "born": "IL", "live": "GA", "want": "id", "have": ["social_security_card", "ssn_known", "pay_stub", "bank_statement", "utility_bill"]},
+  {"id": "ga-il", "label": "The same papers, born in Georgia, living in Illinois", "born": "GA", "live": "IL", "want": "id", "have": ["social_security_card", "ssn_known", "pay_stub", "bank_statement", "utility_bill"]}
+ ]
+}

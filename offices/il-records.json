@@ -1,0 +1,63 @@
+{
+ "format": "first-paper-office/1",
+ "id": "il-records",
+ "name": "Illinois birth records",
+ "office": "Illinois Department of Public Health, Division of Vital Records",
+ "jurisdiction": "Illinois",
+ "network": "il_birth_records",
+ "scope": "Adults whose birth in Illinois is on file with the state, from 1916 on. County clerks have their own rules, which are not covered.",
+ "sources": {
+  "form": {"title": "Application form VR 180", "url": "https://dph.illinois.gov/content/dam/soi/en/web/idph/forms/topics-services/birth-death-other-records/birth-records/obtain-birth-certificate/birth-record-application-082026.pdf", "type": "official form", "dated": "Revised August 2026", "checked": "2026-12-26", "saved": "il_form.pdf"},
+  "idpage": {"title": "Valid photo ID web page", "url": "https://dph.illinois.gov/topics-services/birth-death-other-records/valid-government-issued-photo-id.html", "type": "official page", "dated": null, "checked": "2026-12-26", "saved": "il_dph_id.html"},
+  "order": {"title": "How to get a birth certificate web page", "url": "https://dph.illinois.gov/topics-services/birth-death-other-records/birth-records/obtain-birth-certificate.html", "type": "official page", "dated": null, "checked": "2026-12-26", "saved": "il_obtain.html"},
+  "homeless": {"title": "Birth record request form for people experiencing homelessness", "url": "https://www.isbe.net/Documents/Homeless-Birth-Certificate-Form.pdf", "type": "official form", "dated": null, "checked": "2026-12-26", "saved": "il_homeless_form.pdf"},
+  "guide": {"title": "State Board of Education guide to that request", "url": "https://www.isbe.net/Documents/Helping-Persons-Experiencing-Homelessness-Get-an-Illinois-Birth-Certificate-Guide.pdf", "type": "official page", "dated": "December 2025", "checked": "2026-12-26", "saved": "il_homeless_guide.pdf"},
+  "law": {"title": "Illinois Vital Records Act, 410 ILCS 535/25.3", "url": "https://codes.findlaw.com/il/chapter-410-public-health/il-st-sect-410-535-25-3/", "type": "law, unofficial copy", "host": "FindLaw", "dated": "1 January 2025", "checked": "2026-12-26", "saved": "il_statute_25_3.html"}
+ },
+ "notes": [
+  {"text": "The state waives its fee for a homeless person whose status has been verified, for up to 4 birth records a year.", "source": "law", "quote": "shall be waived for all requests made by a homeless person whose status is verified"},
+  {"text": "A certificate costs $15 (long form) or $10 (short form). First Paper does not check whether you can pay.", "source": "form", "quote": "$15.00 first copy $2.00 each additional copy"},
+  {"text": "A Social Security card is not accepted here in place of ID.", "source": "form", "quote": "SOCIAL SECURITY CARDS ARE NOT ACCEPTABLE"}
+ ],
+ "procedures": [
+  {"id": "photo", "label": "Ask with photo ID", "gives": ["il_birth_certificate"], "requires": [
+   {"id": "photo_id", "label": "Government photo ID that has not expired", "source": "form", "quote": "A photo copy of a NON-EXPIRED, GOVERNMENT ISSUED PHOTO IDENTIFICATION.", "also": [{"source": "idpage", "quote": "a state issued photo ID"}], "anyOf": ["driver_license", "il_id_card", "ga_id_card", "other_state_id", "us_passport", "military_id"], "open": "The form says \"such as\", so its list may not be complete.", "omits": "federal tribal ID, and some consulate cards"}
+  ]},
+  {"id": "expired", "label": "Ask with photo ID that expired in the last 6 months", "gives": ["il_birth_certificate"],
+   "conflicts": [{"id": "returned", "text": "One official web page says a request with no ID, or with an expired one, will be returned. The application form, and the ID page that same web page links to, both accept other papers instead.", "reading": "First Paper follows the application form, because it is what the office asks you to send, and it sets out this rule in the most detail. But the web page may be the more recent of the two. Call the office before you mail money.", "evidence": [{"source": "order", "quote": "if an ID is not provided, unreadable, or expired, the request will be returned unprocessed"}, {"source": "form", "quote": "If your ID has expired LESS THAN 6 MONTHS, please include one additional document showing your name and current address"}]}],
+   "requires": [
+   {"id": "expired_id", "label": "The expired photo ID", "source": "form", "quote": "If your ID has expired LESS THAN 6 MONTHS, please include one additional document showing your name and current address", "anyOf": ["photo_id_expired_6m"]},
+   {"id": "address", "label": "One more paper with your name and current address", "source": "form", "quote": "Examples include legal mail such as a bill or financial statement sent to your current legal address.", "anyOf": ["utility_bill", "medical_bill", "bank_statement", "government_letter"]}
+  ]},
+  {"id": "two_papers", "label": "Ask without photo ID, using two other papers", "gives": ["il_birth_certificate"],
+   "conflicts": [{"id": "returned", "text": "One official web page says a request with no ID, or with an expired one, will be returned. The application form, and the ID page that same web page links to, both accept other papers instead.", "reading": "First Paper follows the application form, because it is what the office asks you to send, and it sets out this rule in the most detail. But the web page may be the more recent of the two. Call the office before you mail money.", "evidence": [{"source": "order", "quote": "if an ID is not provided, unreadable, or expired, the request will be returned unprocessed"}, {"source": "form", "quote": "you will be required to submit TWO forms of documentation with your name and current legal address listed"}]}],
+   "requires": [
+   {"id": "first", "label": "First paper: a medical, car insurance or voter card, a pay stub, or a bank or credit card statement", "source": "form", "quote": "Medical Card, Auto Insurance Card, Voter's Registration Card, Paycheck Stub with Imprinted FULL information, Bank, Financial, or a Credit Card Statement.", "anyOf": ["health_insurance_card", "vehicle_insurance", "voter_card", "pay_stub", "bank_statement"]},
+   {"id": "second", "label": "Second paper: current mail with your name and address", "source": "form", "quote": "You must provide a piece of current mail you have received showing your full name and current legal mailing address.", "anyOf": ["utility_bill", "medical_bill", "government_letter"], "open": "These are examples. Other bills for services may count."}
+  ]},
+  {"id": "prison", "label": "Ask from prison", "gives": ["il_birth_certificate"], "requires": [
+   {"id": "intake", "label": "A dated prison intake or offender summary sheet with your photo", "source": "form", "quote": "you will need to submit a dated copy of your prison intake or offender summary sheet", "anyOf": ["prison_intake_sheet"]}
+  ]},
+  {"id": "released", "label": "Ask after leaving prison", "gives": ["il_birth_certificate"], "requires": [
+   {"id": "release", "label": "Release papers that show your current address, and your prison photo ID", "source": "form", "quote": "you may provide a copy of your release papers along with a copy of your prison photo ID", "anyOf": ["release_papers_and_prison_id"]}
+  ]},
+  {"id": "parent", "label": "A parent asks for your birth certificate", "gives": ["il_birth_certificate"], "requires": [
+   {"id": "parent", "label": "A parent, with their own ID", "source": "form", "quote": "by the person listed on the record if of legal age (18 or older) or by a parent or other legal representative", "anyOf": ["parent_with_id"]}
+  ]},
+  {"id": "agent", "label": "A lawyer or someone you authorize asks for your birth certificate", "gives": ["il_birth_certificate"], "requires": [
+   {"id": "agent", "label": "A lawyer acting for you, or someone with your written, notarized permission", "source": "form", "quote": "An agent with written, notarized authorization from a person named on the birth record", "also": [{"source": "form", "quote": "either an attorney acting on behalf of a person named on the birth record"}], "anyOf": ["lawyer", "notarized_agent"]}
+  ]},
+  {"id": "homeless", "label": "An agency, lawyer or school liaison asks for you, because you are homeless", "gives": ["il_birth_certificate"],
+   "conflicts": [{"id": "where-to-send", "text": "The form and a state guide give different addresses for this request.", "reading": "First Paper does not choose between them. The person who helps you should call the birth records office before sending anything.", "evidence": [{"source": "homeless", "quote": "Ridgely Avenue, Springfield, IL 62702-2737"}, {"source": "guide", "quote": "605 W. Jefferson St."}]}],
+   "requires": [
+   {"id": "helper", "label": "Someone who can confirm that you are homeless fills in the state's form with you, and shows their own ID", "source": "homeless", "quote": "If I do not have a current valid ID, I give authorization to the Agent listed below to request the record on my behalf.", "also": [{"source": "law", "quote": "an individual's status as a homeless person may be verified by a human services agency, legal services agency, or other similar agency"}, {"source": "guide", "quote": "A public school homeless liaison or school social worker"}], "anyOf": ["il_homeless_agency"], "open": "A notary is needed, unless the helper is a lawyer or belongs to the local homeless services network."}
+  ]},
+  {"id": "wider_list", "label": "Ask with a public assistance card or car registration, plus a bill", "gives": ["il_birth_certificate"], "certainty": "unclear", "why": "The photo ID web page lists these. The newer application form does not.", "evidence": [{"source": "idpage", "quote": "Public assistance card"}, {"source": "idpage", "quote": "Car registration paperwork"}], "requires": [
+   {"id": "first", "label": "Public assistance card or car registration", "source": "idpage", "quote": "The OTHER piece of documentation must be one of the following items", "anyOf": ["public_assistance_card", "vehicle_registration"]},
+   {"id": "second", "label": "A bill or other mail with your name and address", "source": "idpage", "quote": "or other mail showing your name and current address", "anyOf": ["utility_bill", "medical_bill", "government_letter"]}
+  ]},
+  {"id": "bill_only", "label": "Ask with one current bill", "gives": ["il_birth_certificate"], "certainty": "unclear", "why": "The photo ID web page says one current bill can be enough if you have nothing else on its list. The newer application form asks for two papers.", "evidence": [{"source": "idpage", "quote": "you will need to submit a copy of a current bill (for example: electricity, cellular phone, water) showing your name and your current address"}], "requires": [
+   {"id": "bill", "label": "A current bill with your name and address", "source": "idpage", "quote": "If you do not have any of the items listed above", "anyOf": ["utility_bill"]}
+  ]}
+ ]
+}

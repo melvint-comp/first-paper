@@ -1,0 +1,3 @@
+// One read, shared by the page and the bridge. It returns published rules only, and takes no input.
+export const rulesAction=extra=>({name:'get_rules',description:'Read which papers this office asks for, which it accepts instead, and the source of each rule.',effect:'read',inputSchema:{type:'object',properties:{},additionalProperties:false},
+  execute:async()=>{const {file}=await(await fetch(new URL('./rules.json',import.meta.url),{cache:'no-store'})).json();return {unofficial:true,file,text:`${file.office} (unofficial desk): ${file.procedures.map(p=>`${p.label}${p.certainty==='unclear'?' (not clear, ask the office)':''}: ${p.requires.map(q=>q.label).join('; ')||p.why}`).join('. ')}.`}},...extra});

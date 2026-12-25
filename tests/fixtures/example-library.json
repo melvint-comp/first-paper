@@ -1,0 +1,12 @@
+{
+ "about": "FICTIONAL. Shows that a new office needs only data. It is never part of the site.",
+ "items": {"example_library_card": {"label": "Example Library card", "kind": "paper", "group": "other"}},
+ "office": {
+  "format": "first-paper-office/1", "id": "example-library", "name": "Example Library cards", "office": "Example Library (fictional)", "jurisdiction": "Example", "network": "example_library", "scope": "A made-up office for tests.",
+  "sources": {"page": {"title": "Made-up page", "url": "https://example.com/card", "type": "official page", "dated": null, "checked": "2026-12-26", "saved": null}},
+  "notes": [],
+  "procedures": [{"id": "card", "label": "Apply for an Example Library card", "gives": ["example_library_card"], "requires": [
+    {"id": "who", "label": "Photo ID", "source": "page", "quote": "Bring photo ID.", "anyOf": ["ga_id_card", "us_passport"]},
+    {"id": "where", "label": "Two address papers", "source": "page", "quote": "Bring two papers with your address.", "anyOf": [{"count": 2, "of": ["bank_statement", "utility_bill", "pay_stub"]}]}]}]
+ }
+}

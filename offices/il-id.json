@@ -1,0 +1,27 @@
+{
+ "format": "first-paper-office/1",
+ "id": "il-id",
+ "name": "Illinois ID cards",
+ "office": "Illinois Secretary of State",
+ "jurisdiction": "Illinois",
+ "network": "il_id_card_rules",
+ "scope": "People with a Social Security number who live in Illinois and want a first standard ID card. A REAL ID has other rules, which are not covered.",
+ "sources": {
+  "rule": {"title": "92 Illinois Administrative Code 1030, Appendix B", "url": "https://www.law.cornell.edu/regulations/illinois/Ill-Admin-Code-tit-92-1030-app-B", "type": "regulation, unofficial copy", "host": "Cornell Law School", "dated": "Last change listed: 1 July 2024", "checked": "2026-12-26", "saved": "il_admin_b2.html"},
+  "list": {"title": "Secretary of State list of accepted documents, DSD X 173.11", "url": "https://villageoffranklinpark.com/assets/1/7/Standard_DL_or_ID_Acceptable_Document_List.pdf", "type": "official form, unofficial copy", "host": "Village of Franklin Park", "dated": "March 2023", "checked": "2026-12-26", "saved": "il_id_list.pdf"}
+ },
+ "notes": [
+  {"text": "One paper can count for more than one group. For example, a Social Security card can show both your signature and your number. The state's list says so. We read a copy from March 2023, which is older than the regulation's last change, so ask the office if you plan to rely on this.", "source": "list", "quote": "One document may satisfy more than one group."},
+  {"text": "If you had an Illinois license or ID card before, you may need less. The regulation has easier rules for renewing one, even one that has expired. This site covers only a first card.", "source": "rule", "quote": "need only present the expiring or recently expired (less than one year) driver's license or identification card"},
+  {"text": "Staff may accept or refuse any paper.", "source": "rule", "quote": "has the right to accept or refuse any document"},
+  {"text": "Photocopies are not accepted.", "source": "rule", "quote": "Photocopies will not be accepted."}
+ ],
+ "procedures": [
+  {"id": "card", "label": "Apply for a standard Illinois ID card", "gives": ["il_id_card"], "requires": [
+   {"id": "signature", "label": "One paper with your signature (Group A)", "source": "rule", "quote": "GROUP A (Written Signature)", "anyOf": ["social_security_card", "payment_card", "medicare_card", "driver_license", "ga_id_card", "other_state_id", "us_passport", "foreign_passport", "military_id"], "omits": "canceled checks, court orders, loan papers, military service records, immigration papers, and some expired IDs"},
+   {"id": "birth_date", "label": "One proof of your date of birth (Group B)", "source": "rule", "quote": "GROUP B (Proof of Date of Birth)", "anyOf": ["il_birth_certificate", "ga_birth_certificate", "school_transcript", "ssa_award_letter", "us_passport", "military_id", "naturalization_certificate", "citizenship_certificate"], "omits": "birth certificates from other US states, which are accepted too, adoption records, military service records, immigration papers, and some expired IDs"},
+   {"id": "ssn", "label": "One paper with your full Social Security number (Group C)", "source": "rule", "quote": "Group C documents must contain the applicant's name and full social security number.", "also": [{"source": "list", "quote": "One document may satisfy more than one group."}], "anyOf": ["social_security_card", "w2_form", "pay_stub_ssn", "ssa_award_letter"], "omits": "SSA-1099 forms and military papers"},
+   {"id": "address", "label": "One paper with your Illinois address (Group D)", "source": "rule", "quote": "Group D documents must contain the applicant's first and last name and full residence address.", "also": [{"source": "rule", "quote": "a homeless status certification"}], "anyOf": ["bank_statement", "utility_bill", "pay_stub", "lease", "medical_bill", "government_letter", "voter_card", "homeless_certification"], "omits": "canceled checks, credit reports, deeds, home insurance policies, pension statements and school papers"}
+  ]}
+ ]
+}
