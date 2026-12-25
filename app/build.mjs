@@ -36,5 +36,8 @@ export function build(out,{journeys=json('../offices/journeys.json'),items=json(
 /** The layout for one web address, such as GitHub Pages: the guide at `url`, and each desk in a folder inside it. */
 export function buildPublic(out,url){const base=url.replace(/\/$/,''),ids=Object.keys(ORIGINS).filter(id=>id!=='guide'),parts=out+'.parts';
   build(parts,{origins:{guide:base,...Object.fromEntries(ids.map(id=>[id,`${base}/${id}`]))}});fs.rmSync(out,{recursive:true,force:true});
-  fs.renameSync(path.join(parts,'guide'),out);for(const id of ids)fs.renameSync(path.join(parts,id),path.join(out,id));fs.rmSync(parts,{recursive:true});fs.writeFileSync(path.join(out,'.nojekyll'),'')}
+  fs.renameSync(path.join(parts,'guide'),out);for(const id of ids)fs.renameSync(path.join(parts,id),path.join(out,id));fs.rmSync(parts,{recursive:true});
+  // One address, so every desk's bridge can use the copy of the engine that the guide has already loaded.
+  for(const id of ids){const f=path.join(out,id,'bridge/action-bridge.html');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace('../runtime/','../../runtime/'))}
+  fs.writeFileSync(path.join(out,'.nojekyll'),'')}
 if(process.argv[1]===fileURLToPath(import.meta.url)){const [,,dir='site-build',url]=process.argv,out=path.resolve(dir);url?buildPublic(out,url):build(out);console.log('built',out)}

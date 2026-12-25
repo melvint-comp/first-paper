@@ -49,6 +49,7 @@ The tests below run the site in Chrome. They need a local copy of the [official 
 ```
 node tests/journey.mjs "$R"          # the whole site
 node tests/public-layout.mjs "$R"    # the published layout, forced reload, no service worker
+node tests/slow-network.mjs "$R"     # a slow connection, and changes made while desks answer
 node tests/one-address.mjs "$R"      # sites side by side on one address
 node tests/access.mjs "$R"           # keyboard, screen sizes, contrast, names
 node tests/new-state.mjs "$R"        # a new state added with data only
